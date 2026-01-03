@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Kirish - AniMedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .admin-login-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            margin: 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .logo-icon {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            background: #f0f2f5;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            width: auto;
+            margin: 0 auto 1.5rem;
+            display: table;
+            border: 1px solid #e0e0e0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .remember-me input {
+            margin-right: 0.5rem;
+            accent-color: #667eea;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            background-color: #fdecea;
+            padding: 0.8rem 1rem;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            display: none;
+            border-left: 3px solid #e74c3c;
+        }
+
+        .test-credentials {
+            background: #f0f2f5;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin: 0 0 2rem 0;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .test-credentials strong {
+            color: #333;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover {
+            color: #4a5bbf;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <span>AniMedia</span>
+        </div>
+        <div class="admin-badge">🔐 ADMIN PANELGA KIRISH</div>
+        <h1>Admin Kirish</h1>
+
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+                <label for="email">Email Manzili</label>
+                <input type="email" id="email" required placeholder="admin@animehub.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Parol</label>
+                <input type="password" id="password" required placeholder="Parolni kiriting">
+            </div>
+            
+            <div class="remember-me">
+                <input type="checkbox" id="remember" checked>
+                <label for="remember">Meni eslab qol</label>
+            </div>
+
+            <button type="submit" class="btn-login">KIRISH</button>
+        </form>
+
+        <div class="back-link">
+            <a href="index.html">← Bosh sahifaga qaytish</a>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_EMAIL = 'admin@animehub.com';
+
+        function handleAdminLogin(e) {
+            e.preventDefault(); // Prevent form from submitting normally
+            
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const rememberMe = document.getElementById('remember').checked;
+            const errorElement = document.getElementById('errorMessage');
+
+            // Clear previous error
+            errorElement.style.display = 'none';
+            errorElement.textContent = '';
+
+            // Email va parolni tekshiramiz
+            const password = document.getElementById('password').value;
+            
+            if (email === 'admin@animehub.com' && password === 'admin123') {
+                // Save to localStorage if remember me is checked
+                if (rememberMe) {
+                    localStorage.setItem('adminEmail', email);
+                } else {
+                    localStorage.removeItem('adminEmail');
+                }
+
+                // Set admin session
+                sessionStorage.setItem('adminAuthenticated', 'true');
+                
+                // Redirect to admin dashboard
+                window.location.href = 'admin-dashboard-new.html';
+                return true;
+            } else {
+                errorElement.textContent = 'Noto\'g\'ri email yoki parol! Iltimos, qayta urinib ko\'ring.';
+                errorElement.style.display = 'block';
+                
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    errorElement.style.display = 'none';
+                }, 3000);
+                return false;
+            }
+        }
+
+        // Check if already logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check session storage first
+            const isAuthenticated = sessionStorage.getItem('adminAuthenticated') === 'true';
+            const rememberedEmail = localStorage.getItem('adminEmail');
+            
+            if (isAuthenticated || rememberedEmail) {
+                window.location.href = 'admin-dashboard-new.html';
+                return;
+            }
+            
+            // Auto-fill email if remembered
+            if (rememberedEmail) {
+                document.getElementById('email').value = rememberedEmail;
+                document.getElementById('remember').checked = true;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish - AniMedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me input {
+            margin-right: 0.5rem;
+        }
+
+        .remember-me label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .signup-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: #ccc;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #ccc;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            color: #999;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .social-btn span {
+            font-size: 1.3rem;
+        }
+
+        .social-btn.google:hover {
+            border-color: #4285F4;
+            background: #f0f4ff;
+            color: #4285F4;
+        }
+
+        .social-btn.github:hover {
+            border-color: #333;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .social-btn.telegram:hover {
+            border-color: #0088cc;
+            background: #f0f8ff;
+            color: #0088cc;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">🎬</div>
+        <h1>AniMedia'ga Kirish</h1>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="email">Email Manzili</label>
+                <input type="email" id="email" required placeholder="siz@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Parol</label>
+                <input type="password" id="password" required placeholder="Parolingizni kiriting">
+            </div>
+
+            <div class="remember-me">
+                <input type="checkbox" id="remember">
+                <label for="remember">Meni eslab qol</label>
+            </div>
+
+            <div class="forgot-password">
+                <a href="javascript:alert('Parol tiklash havolasi sizning emailingizga yuborildi')">Parolni unutdingizmi?</a>
+            </div>
+
+            <button type="submit" class="btn-login">Kirish</button>
+        </form>
+
+        <div class="signup-link">
+            Akkauntingiz yo'qmi? <a href="signup.html" target="_blank">Ro'yxatdan O'tish</a>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">← Bosh sahifaga qaytish</a>
+        </div>
+    </div>
+
+    <script>
+        function generateVerificationCode() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const user = registeredUsers.find(u => u.email === email);
+            
+            if (!user) {
+                alert('❌ Bu email bilan akkaunt ro\'yxatdan o\'tmagan!\n\nIltimos, avval Ro\'yxatdan O\'tish orqali akkaunt yarating.');
+                return;
+            }
+            
+            if (user.password !== password) {
+                alert('❌ Parol noto\'g\'ri. Iltimos, qayta urinib ko\'ring.');
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+                return;
+            }
+            
+            const verificationCode = generateVerificationCode();
+            
+            alert(`✅ ${email} uchun tasdiqalsh kodi yuborildi!\n\nTasdiqalsh kodi: ${verificationCode}`);
+            
+            localStorage.setItem('pendingUser', JSON.stringify({
+                email: email,
+                firstname: user.firstname,
+                username: user.username,
+                lastname: user.lastname,
+                isLogin: true
+            }));
+            
+            localStorage.setItem('verificationCode', verificationCode);
+            
+            setTimeout(() => {
+                window.location.href = 'verify.html';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

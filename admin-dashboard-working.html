@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AniMedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .admin-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            position: fixed;
+            width: 320px;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: visible;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0;
+            margin-left: 0;
+            margin-right: 0;
+            padding: 0;
+        }
+
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            width: 100%;
+            margin-bottom: 0.8rem;
+            min-height: auto;
+            text-align: center;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(8px);
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(255,255,255,0.35);
+            border-left: 4px solid white;
+            padding-left: 1.5rem;
+        }
+
+        .main-content {
+            margin-left: 320px;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h1 {
+            color: #333;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .table-container h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dc3545;
+        }
+
+        table th {
+            padding: 1rem 0.8rem;
+            text-align: left;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        table td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1rem;
+            margin: 0 0.5rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0056b3;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn-cancel {
+            background: #ddd;
+            color: #333;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #ccc;
+            transform: translateY(-2px);
+        }
+
+        .btn-save {
+            background: #dc3545;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .file-info {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+            padding: 0.5rem;
+            background: #f9f9f9;
+            border-radius: 3px;
+        }
+
+        .premium-field {
+            display: none;
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .premium-field.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <span>⚙️</span>
+                <span>AniMedia</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="menu-link active" data-section="dashboard" onclick="showSection('dashboard')">📊 Bosh Sahifa</a></li>
+                <li><a class="menu-link" data-section="users" onclick="showSection('users')">👥 Foydalanuvchilar</a></li>
+                <li><a class="menu-link" data-section="content" onclick="showSection('content')">🎬 Kontenti</a></li>
+                <li><a class="menu-link" data-section="analytics" onclick="showSection('analytics')">📈 Statistika</a></li>
+                <li style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 2rem;">
+                    <a onclick="adminLogout()" style="margin-bottom: 0;">🚪 Chiqish</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="admin-header">
+                <div style="flex: 1;">
+                    <h1 id="sectionTitle">📊 Admin Panel</h1>
+                </div>
+                <div class="admin-info">
+                    <div>
+                        <div id="adminName" style="font-weight: bold; color: #333;"></div>
+                        <div id="loginTime" style="font-size: 0.85rem; color: #999;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">12,456</div>
+                        <div class="stat-label">Jami Foydalanuvchi</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5,324</div>
+                        <div class="stat-label">Faol Foydalanuvchi</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2,847</div>
+                        <div class="stat-label">Premium Obunachilari</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="users" class="content-section">
+                <div class="table-container">
+                    <h2>👥 Foydalanuvchilar</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ism</th>
+                                <th>Email</th>
+                                <th>Ro'yxatga Olish Vaqti</th>
+                                <th>Premium</th>
+                                <th>Harakatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="content" class="content-section">
+                <button class="btn-save" onclick="openAddAnimeModal()" style="margin-bottom: 1.5rem;">➕ Anime Qo'shish</button>
+                <div class="table-container">
+                    <h2>🎬 Anime Kontenti</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Anime Nomi</th>
+                                <th>Til</th>
+                                <th>Epizodlar</th>
+                                <th>Status</th>
+                                <th>Harakatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="analytics" class="content-section">
+                <div class="table-container">
+                    <h2>📈 Statistika</h2>
+                    <p style="color: #666; padding: 2rem;">Analitika ma'lumotlari hali yuklanmoqda...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="addAnimeModal" class="modal">
+        <div class="modal-content">
+            <h2>➕ Anime Qo'shish</h2>
+            <form id="addAnimeForm">
+                <div class="form-group">
+                    <label>Anime Nomi *</label>
+                    <input type="text" id="animeName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Til *</label>
+                    <input type="text" id="animeLang" placeholder="Masalan: Uzbek" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Logo (Rasm) - Maximum 10 MB *</label>
+                    <input type="file" id="logoInput" accept="image/*" required>
+                    <div class="file-info" id="logoInfo"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Video - Maximum 50 MB *</label>
+                    <input type="file" id="videoInput" accept="video/*" required>
+                    <div class="file-info" id="videoInfo"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tavsif *</label>
+                    <textarea id="animeDesc" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Epizodlar *</label>
+                    <input type="number" id="animeEpisodes" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="checkbox" id="isPremium">
+                    <label for="isPremium" style="display: inline; margin-left: 0.5rem;">Premium Kontenti</label>
+                </div>
+
+                <div class="premium-field" id="premiumField">
+                    <label>Premium Qo'llanish Muddati (kunlar) *</label>
+                    <input type="number" id="premiumDays" min="1">
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeAddAnimeModal()">Bekor Qilish</button>
+                    <button type="submit" class="btn-save">✅ Qo'shish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let selectedLogoFile = null;
+        let selectedVideoFile = null;
+        let isProcessingForm = false;
+
+        document.getElementById('logoInput').addEventListener('change', function(e) {
+            selectedLogoFile = e.target.files[0];
+            if (selectedLogoFile) {
+                const sizeMB = (selectedLogoFile.size / (1024 * 1024)).toFixed(2);
+                document.getElementById('logoInfo').textContent = `📁 ${selectedLogoFile.name} (${sizeMB} MB)`;
+                
+                if (sizeMB > 10) {
+                    document.getElementById('logoInfo').textContent += ' ❌ 10 MB dan katta!';
+                    document.getElementById('logoInfo').style.color = '#dc3545';
+                } else {
+                    document.getElementById('logoInfo').style.color = '#28a745';
+                }
+            }
+        });
+
+        document.getElementById('videoInput').addEventListener('change', function(e) {
+            selectedVideoFile = e.target.files[0];
+            if (selectedVideoFile) {
+                const sizeMB = (selectedVideoFile.size / (1024 * 1024)).toFixed(2);
+                document.getElementById('videoInfo').textContent = `🎬 ${selectedVideoFile.name} (${sizeMB} MB)`;
+                
+                if (sizeMB > 50) {
+                    document.getElementById('videoInfo').textContent += ' ❌ 50 MB dan katta!';
+                    document.getElementById('videoInfo').style.color = '#dc3545';
+                } else {
+                    document.getElementById('videoInfo').style.color = '#28a745';
+                }
+            }
+        });
+
+        document.getElementById('isPremium').addEventListener('change', function() {
+            document.getElementById('premiumField').classList.toggle('show');
+        });
+
+        function openAddAnimeModal() {
+            document.getElementById('addAnimeModal').classList.add('active');
+        }
+
+        function closeAddAnimeModal() {
+            document.getElementById('addAnimeModal').classList.remove('active');
+            document.getElementById('addAnimeForm').reset();
+            selectedLogoFile = null;
+            selectedVideoFile = null;
+            document.getElementById('logoInfo').textContent = '';
+            document.getElementById('videoInfo').textContent = '';
+            document.getElementById('premiumField').classList.remove('show');
+        }
+
+        document.getElementById('addAnimeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (isProcessingForm) {
+                alert('⏳ Iltimos, oldingi operatsiya tugashini kuting...');
+                return;
+            }
+
+            const name = document.getElementById('animeName').value.trim();
+            const lang = document.getElementById('animeLang').value.trim();
+            const desc = document.getElementById('animeDesc').value.trim();
+            const episodes = document.getElementById('animeEpisodes').value.trim();
+            const isPremium = document.getElementById('isPremium').checked;
+            const premiumDays = document.getElementById('premiumDays').value || '0';
+
+            if (!name || !lang || !selectedVideoFile || !selectedLogoFile || !desc || !episodes) {
+                alert('❌ Barcha maydonlarni to\'ldiring! (Logo va Video kerak)');
+                return;
+            }
+
+            if (isPremium && !premiumDays) {
+                alert('❌ Premium kun sonini kiriting!');
+                return;
+            }
+
+            const videoMB = (selectedVideoFile.size / (1024 * 1024)).toFixed(2);
+            const logoMB = (selectedLogoFile.size / (1024 * 1024)).toFixed(2);
+
+            if (videoMB > 50) {
+                alert(`❌ Video 50 MB gacha bo'lishi kerak!\n\nSizingiz: ${videoMB} MB`);
+                return;
+            }
+
+            if (logoMB > 10) {
+                alert(`❌ Logo 10 MB gacha bo'lishi kerak!\n\nSizingiz: ${logoMB} MB`);
+                return;
+            }
+
+            isProcessingForm = true;
+            const videoName = selectedVideoFile.name;
+            const videoSize = videoMB;
+
+            const logoReader = new FileReader();
+            logoReader.onerror = function() {
+                alert('❌ Logo faylini o\'qishda xato!');
+                isProcessingForm = false;
+            };
+            logoReader.onload = function(logoEvent) {
+                const logoDataUrl = logoEvent.target.result;
+                localStorage.setItem(`logo_${name}`, logoDataUrl);
+
+                const videoReader = new FileReader();
+                videoReader.onerror = function() {
+                    alert('❌ Video faylini o\'qishda xato!');
+                    isProcessingForm = false;
+                };
+                videoReader.onload = function(videoEvent) {
+                    const videoDataUrl = videoEvent.target.result;
+                    localStorage.setItem(`video_${name}`, videoDataUrl);
+
+                    const status = isPremium ? `Premium (${premiumDays} kun)` : 'Faol';
+                    const statusClass = isPremium ? 'status-inactive' : 'status-active';
+                    const statusText = isPremium ? `Premium (${premiumDays} kun)` : 'Faol';
+
+                    const tbody = document.querySelector('#content table tbody');
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td>${name}</td>
+                        <td>${lang}</td>
+                        <td>${episodes}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                        <td>
+                            <button class="action-btn btn-delete" onclick="deleteRow(this)">🗑️ O'chirish</button>
+                        </td>
+                    `;
+                    tbody.appendChild(newRow);
+
+                    const animeContent = JSON.parse(localStorage.getItem('animeContent') || '[]');
+                    animeContent.push({
+                        name: name,
+                        language: lang,
+                        episodes: episodes,
+                        description: desc,
+                        isPremium: isPremium,
+                        premiumDays: isPremium ? premiumDays : 0,
+                        videoFile: videoName,
+                        logo: logoDataUrl,
+                        timestamp: new Date().toISOString()
+                    });
+                    localStorage.setItem('animeContent', JSON.stringify(animeContent));
+
+                    alert(`✅ ${name} anime qo'shildi!${isPremium ? `\n\n⏰ Oddiy foydalanuvchilar ${premiumDays} kundan so'ng ko'ra oladi.` : ''}`);
+                    closeAddAnimeModal();
+                    isProcessingForm = false;
+                };
+                videoReader.readAsDataURL(selectedVideoFile);
+            };
+            logoReader.readAsDataURL(selectedLogoFile);
+        });
+
+        function deleteRow(button) {
+            if (confirm('Haqiqatan ham o\'chirmoqchisiz?')) {
+                const row = button.closest('tr');
+                row.remove();
+                alert('✅ Anime o\'chirildi!');
+            }
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+
+            const sectionTitles = {
+                'dashboard': '📊 Bosh Sahifa',
+                'users': '👥 Foydalanuvchilar',
+                'content': '🎬 Kontenti',
+                'analytics': '📈 Statistika'
+            };
+            document.getElementById('sectionTitle').textContent = sectionTitles[sectionId] || 'Admin Panel';
+        }
+
+        function loadRegisteredUsers() {
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const tbody = document.getElementById('usersTableBody');
+
+            tbody.innerHTML = registeredUsers.map(user => {
+                return `
+                    <tr>
+                        <td>${user.username || user.firstname}</td>
+                        <td>${user.email}</td>
+                        <td>${new Date(user.registrationDate).toLocaleDateString('uz-UZ')}</td>
+                        <td><span class="status-badge status-active">📱 Oddiy</span></td>
+                        <td>
+                            <button class="action-btn btn-delete" onclick="alert('Foydalanuvchi o\'chirildi!')">🗑️ O'chirish</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function adminLogout() {
+            if (confirm('Haqiqatan ham chiqmoqchisiz?')) {
+                localStorage.removeItem('currentAdmin');
+                alert('Admin akkauntdan chiqildi! 👋');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            const currentAdmin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+            if (!currentAdmin) {
+                window.location.replace('admin-login.html');
+                return;
+            }
+
+            document.getElementById('adminName').textContent = currentAdmin.username || 'Admin';
+            const now = new Date();
+            document.getElementById('loginTime').textContent = `Kirgan: ${now.toLocaleTimeString('uz-UZ')}`;
+
+            loadRegisteredUsers();
+        });
+
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('addAnimeModal');
+            if (e.target === modal) {
+                closeAddAnimeModal();
+            }
+        });
+    </script>
+</body>
+</html>

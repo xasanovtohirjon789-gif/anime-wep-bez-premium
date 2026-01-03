@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise Anime Streaming Platform - Watch unlimited anime with premium quality">
+    <meta name="keywords" content="anime, streaming, watch anime, online anime, premium">
+    <meta name="author" content="Anime Streaming Platform">
+    <title>Premium Anime Streaming Platform</title>
+    <style>
+        /* Anime List Styles */
+        .anime-list {
+            padding: 60px 0;
+            background-color: #fff;
+            outline: none !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        .anime-list .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .anime-list h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .anime-list .subtitle {
+            text-align: center;
+            color: #666;
+            outline: none !important;
+            box-shadow: none !important;
+            border: none !important;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .anime-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .anime-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .anime-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .anime-logo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .anime-logo:hover {
+            opacity: 0.9;
+        }
+
+        .anime-info {
+            padding: 20px;
+        }
+
+        .anime-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .anime-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Video Modal Styles */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+        }
+
+        .close-video {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .close-video:hover {
+            color: #ccc;
+        }
+
+        #animeVideo {
+            width: 100%;
+            max-height: 80vh;
+            outline: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .anime-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .anime-list h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Existing styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-left: auto;
+            align-items: center;
+        }
+        
+        .btn-admin {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-admin:hover {
+            background-color: #ff5252;
+        }
+        
+        .user-menu {
+            position: relative;
+            margin-left: auto;
+            display: none;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .user-avatar:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .user-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 10px 16px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background: #f5f5f5;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #eee;
+            margin: 4px 0;
+        }
+        
+        .text-danger {
+            color: #dc3545 !important;
+        }
+
+        nav > * {
+            flex-shrink: 0;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #667eea;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-primary:hover {
+            background-color: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-repeat: repeat-x;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .anime-showcase {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .anime-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
+        }
+
+        .anime-thumb {
+            position: relative;
+            width: 100%;
+            padding-top: 56%;
+            background: #f0f0f5;
+        }
+
+        .anime-thumb img,
+        .anime-thumb .anime-placeholder {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .anime-thumb .anime-placeholder {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .anime-thumb .anime-duration {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.65);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .anime-card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .anime-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .anime-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .anime-episodes {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .anime-channel {
+            font-size: 0.85rem;
+            color: #667eea;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .anime-description {
+            color: #444;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .anime-empty-state {
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            color: #777;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: -3rem auto 4rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Highlights Section */
+        .highlights {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+            width: 100%;
+        }
+
+        .highlights-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .highlight-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .highlight-item h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Premium Section */
+        .premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .premium-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .premium-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .premium-tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .tier-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .tier-card:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white;
+            transform: scale(1.05);
+        }
+
+        .tier-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .tier-features {
+            list-style: none;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .tier-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tier-features li:last-child {
+            border-bottom: none;
+        }
+
+        .tier-features li::before {
+            content: '✓ ';
+            margin-right: 0.5rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 4rem 2rem;
+            width: 100%;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .stat {
+            padding: 2rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .premium-tiers {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <span>AniMedia</span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('features')">Xususiyatlar</a></li>
+                <li><a onclick="scrollToSection('premium')">Premium</a></li>
+                <li><a onclick="window.open('about.html', '_blank')">Haqida</a></li>
+                <li><a onclick="window.open('contact.html', '_blank')">Bog'lanish</a></li>
+            </ul>
+            <div class="user-menu">
+                <div class="user-avatar" onclick="toggleUserMenu()">
+                    <span>👤</span>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="user-account.html" class="dropdown-item">Mening Akkauntim</a>
+                    <a href="#" class="dropdown-item">Sozlamalar</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item text-danger" onclick="logout()">Chiqish</a>
+                </div>
+            </div>
+            <div class="auth-buttons" id="authButtons">
+                <button onclick="window.open('login.html', '_blank')" class="btn btn-primary">Kirish</button>
+                <button onclick="window.open('signup.html', '_blank')" class="btn btn-secondary">Ro'yxat</button>
+                <a href="admin/login.php" class="btn btn-admin">Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Anime List Section -->
+    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
+        <div id="animeContainer" class="anime-container" style="outline: none !important; box-shadow: none !important; border: none !important;">
+            <!-- Anime items will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <span class="close-video">&times;</span>
+            <video id="animeVideo" controls>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sevgan Animegizni Tomosha Qiling</h1>
+            <p>Cheksiz anime to'plami, premium sifat, ko'p tillarda subtitrlar va shaxsiy tavsiyalar bilan</p>
+            <div class="hero-buttons">
+                <button onclick="window.open('signup.html', '_blank')" class="btn btn-secondary btn-large">Boshlang (Bepul)</button>
+                <a href="#features" class="btn btn-primary btn-large" onclick="scrollToSection('features'); return false;">Batafsil</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Keng Kutubxona</h3>
+            <p>Barcha janrlar va tillardan minglab anime sarlavhalarini kiriting</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📺</div>
+            <h3>HD Sifat</h3>
+            <p>4K rezolyutsiyada adaptiv bitrate streaming bilan tomosha qiling</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Ko'p Tilli</h3>
+            <p>Sizning afzal tillaringizda bir nechta subtitrlar va audio trek</p>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights">
+        <div class="highlights-container">
+            <h2 class="section-title">Nega Bizni Tanlaysiz?</h2>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <h4>🎬 4K Streaming</h4>
+                    <p>Muvofiq qurilmalar uchun HDR qo'llab-quvatlash bilan 4K rezolyutsiyada animeni tajriba qiling</p>
+                </div>
+                <div class="highlight-item">
+                    <h4>📱 Har Joydan Tomosha Qiling</h4>
+                    <p>Smartfon, planshet, noutbuk yoki smart TV'da aniqmasligi bilan streamingni amalga oshiring</p>
+                </div>
+                <div class="highlight-item">
+                    <h4>🎯 Aqlli Tavsiyalar</h4>
+                    <p>Sizning tomosha tarixingiz va afzalliklaringiz asosida AI tavsiyalari</p>
+                </div>
+                <div class="highlight-item">
+                    <h4>👥 Hamjamiyat</h4>
+                    <p>Hamjamiyatga qo'shiling, sharhlash qoldiring va sevgan animegizni muhokama qiling</p>
+                </div>
+                <div class="highlight-item">
+                    <h4>⚡ Tez Yuklash</h4>
+                    <p>Minimal buferlanish va tezkor o'ynash bilan chaqaloq-tez streaming</p>
+                </div>
+                <div class="highlight-item">
+                    <h4>🛡️ Xavfli</h4>
+                    <p>Sizning ma'lumotlaringiz sanoat standartidagi xavfsizlik choralariga himoya qilinadi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat">
+                <div class="stat-number">100K+</div>
+                <div class="stat-label">Faol Foydalanuvchilar</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Anime Sarlavhalari</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Epizodlar</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Tillar</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Section -->
+    <section class="premium" id="premium">
+        <div class="premium-container">
+            <h2 class="premium-title">O'z Rejangizni Tanlang</h2>
+            <div class="premium-tiers">
+                <div class="tier-card">
+                    <h3>Standart</h3>
+                    <div class="tier-price">$4.99</div>
+                    <p>oyiga</p>
+                    <ul class="tier-features">
+                        <li>720p Sifat</li>
+                        <li>Bitta Qurilma</li>
+                        <li>Reklama Qo'llab-Quvvatlanadi</li>
+                        <li>Asosiy Kutubxona</li>
+                    </ul>
+                    <button onclick="window.open('pricing.html', '_blank')" class="btn btn-secondary btn-large">Rejani Tanlang</button>
+                </div>
+                <div class="tier-card">
+                    <h3>Ultra</h3>
+                    <div class="tier-price">$9.99</div>
+                    <p>oyiga</p>
+                    <ul class="tier-features">
+                        <li>4K Sifat</li>
+                        <li>4 Qurilma</li>
+                        <li>Reklamasiz</li>
+                        <li>To'liq Kutubxona</li>
+                    </ul>
+                    <button onclick="window.open('pricing.html', '_blank')" class="btn btn-secondary btn-large">Rejani Tanlang</button>
+                </div>
+                <div class="tier-card">
+                    <h3>Umrga Bo'lgan</h3>
+                    <div class="tier-price">$99.99</div>
+                    <p>bir marta</p>
+                    <ul class="tier-features">
+                        <li>4K Sifat</li>
+                        <li>Cheksiz Qurilmalar</li>
+                        <li>Reklamasiz</li>
+                        <li>Umrga Bo'lgan Kirish</li>
+                    </ul>
+                    <button onclick="window.open('pricing.html', '_blank')" class="btn btn-secondary btn-large">Rejani Tanlang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Tomashani Boshlashga Tayyormisiz?</h2>
+            <p>Millionlab anime sevuvchilarining cheksiz streamingdan bahramand bo'ling</p>
+            <button onclick="window.open('signup.html', '_blank')" class="btn btn-secondary btn-large">Bepul Akkaunt Yarating</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Biz Haqimizda</h4>
+                <ul>
+                    <li><a onclick="window.open('about.html', '_blank')">Biz Haqimizda</a></li>
+                    <li><a onclick="alert('Kadrlar sahifasi')">Kadrlar</a></li>
+                    <li><a onclick="alert('Matbuot sahifasi')">Matbuot</a></li>
+                    <li><a onclick="window.open('contact.html', '_blank')">Bog'lanish</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Qo'llab-Quvvatlash</h4>
+                <ul>
+                    <li><a onclick="alert('Yordam Markazi')">Yordam Markazi</a></li>
+                    <li><a onclick="alert('FAQ sahifasi')">KO'P SO'RALADIGAN SAVOLLAR</a></li>
+                    <li><a onclick="alert('Xizmat Holati')">Xizmat Holati</a></li>
+                    <li><a onclick="alert('Fikr-mulohaza shakli')">Fikr-Mulohaza</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Huquqiy</h4>
+                <ul>
+                    <li><a onclick="alert('📋 Xizmat Shartlari - Yangi oynada ochiladi')">Xizmat Shartlari</a></li>
+                    <li><a onclick="alert('🛡️ Maxfiylik Siyosati - Yangi oynada ochiladi')">Maxfiylik Siyosati</a></li>
+                    <li><a onclick="alert('🍪 Kuki Siyosati - Yangi oynada ochiladi')">Kuki Siyosati</a></li>
+                    <li><a onclick="alert('©️ Mualliflik Huquqi Ma'lumoti - Yangi oynada ochiladi')">Mualliflik Huquqi</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Bizni Kuzating</h4>
+                <ul>
+                    <li><a onclick="window.open('https://twitter.com', '_blank')">Twitter</a></li>
+                    <li><a onclick="window.open('https://facebook.com', '_blank')">Facebook</a></li>
+                    <li><a onclick="window.open('https://instagram.com', '_blank')">Instagram</a></li>
+                    <li><a onclick="window.open('https://discord.com', '_blank')">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Anime Platformasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        const INDEXEDDB_SUPPORTED = !!window.indexedDB;
+        const ANIME_DB_NAME = 'AnimeAdminDB';
+        const ANIME_DB_NAME = 'AniMediaAdminDB';
+        const ANIME_DB_VERSION = 1;
+        const ANIME_STORE_NAME = 'animes';
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        function escapeHTML(value) {
+            const str = String(value || '');
+            return str.replace(/[&<>"]|'/g, tag => {
+                const map = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                };
+                return map[tag] || tag;
+            });
+        }
+
+        function formatDurationLabel(seconds) {
+            const total = Math.max(0, Number(seconds) || 0);
+            const minutes = Math.floor(total / 60);
+            const sec = Math.round(total % 60);
+            return `${minutes}:${sec.toString().padStart(2, '0')}`;
+        }
+
+        function openAnimeDatabase() {
+            return new Promise((resolve, reject) => {
+                if (!INDEXEDDB_SUPPORTED) {
+                    reject(new Error('IndexedDB not supported'));
+                    return;
+                }
+                const request = window.indexedDB.open(ANIME_DB_NAME, ANIME_DB_VERSION);
+                request.onupgradeneeded = function () {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains(ANIME_STORE_NAME)) {
+                        db.createObjectStore(ANIME_STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+                request.onsuccess = function () {
+                    resolve(request.result);
+                };
+                request.onerror = function () {
+                    reject(request.error);
+                };
+            });
+        }
+
+        async function readAnimesFromDB() {
+            try {
+                const db = await openAnimeDatabase();
+                return await new Promise((resolve, reject) => {
+                    const transaction = db.transaction(ANIME_STORE_NAME, 'readonly');
+                    const store = transaction.objectStore(ANIME_STORE_NAME);
+                    const request = store.getAll();
+                    request.onsuccess = function () {
+                        const result = request.result || [];
+                        db.close();
+                        resolve(result);
+                    };
+                    request.onerror = function () {
+                        db.close();
+                        reject(request.error);
+                    };
+                });
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function readAnimesFromLocalStorage() {
+    try {
+        // First try the main storage key
+        let raw = localStorage.getItem('animeContent');
+        if (!raw) {
+            // If not found, try the backup key
+            const backup = localStorage.getItem('anime_backup');
+            if (backup) {
+                try {
+                    const backupData = JSON.parse(backup);
+        async function loadAnimeShowcase() {
+    console.log('loadAnimeShowcase called');
+    const animeGrid = document.getElementById('animeGrid');
+    if (!animeGrid) {
+        console.error('animeGrid element not found!');
+        return;
+    }
+    
+    console.log('Loading anime data...');
+    let animeList = [];
+    
+    try {
+        // Try to load from IndexedDB
+        if (window.indexedDB) {
+            console.log('Trying to load from IndexedDB...');
+            try {
+                animeList = await readAnimesFromDB();
+                console.log('Loaded from IndexedDB:', animeList);
+            } catch (dbError) {
+                console.error('Error reading from IndexedDB:', dbError);
+            }
+        }
+        
+        // If no data in IndexedDB, try localStorage
+        if (!animeList || animeList.length === 0) {
+            console.log('No data in IndexedDB, trying localStorage...');
+            animeList = readAnimesFromLocalStorage();
+            console.log('Loaded from localStorage:', animeList);
+        }
+
+        // If still no data, show error message
+        if (!Array.isArray(animeList) || animeList.length === 0) {
+            console.log('No anime data found in any storage');
+            animeGrid.innerHTML = '<div class="anime-empty-state">Tomosha qilish uchun anime topilmadi. Iltimos, admin orqali anime qo\'shing.</div>';
+            return;
+        }
+
+        console.log('Processing', animeList.length, 'anime items');
+        
+        // Rest of your existing code...
+        // ... [keep the rest of the function the same]
+    } catch (error) {
+        console.error('Error in loadAnimeShowcase:', error);
+        animeGrid.innerHTML = `<div class="error-message">Xatolik yuz berdi: ${error.message}</div>`;
+    }
+}  
+    </div>`;
+
+        console.log('Generated HTML for', animeList.length, 'anime items');
+        if (animeList && animeList.length > 0) {
+            const animeGrid = document.getElementById('anime-grid');
+            if (animeGrid) {
+                animeGrid.innerHTML = animeHTML;
+            }
+        } else {
+            animeGrid.innerHTML = `
+                <div style="text-align: center; padding: 40px 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🎬</div>
+                    <h3 style="margin: 0 0 10px 0; color: #333;">Tomosha qilish uchun anime topilmadi</h3>
+                    <p style="color: #666; margin: 0;">Iltimos, admin orqali yangi anime qo'shing</p>
+                </div>`;
+        }
+    } catch (error) {
+        console.error('Error in loadAnimeShowcase:', error);
+        animeGrid.innerHTML = `<div class="error-message">Xatolik yuz berdi: ${error.message}</div>`;
+    }
+}
+
+        // Load anime when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, loading anime...');
+            loadAnimeShowcase().catch(error => {
+                console.error('Error loading anime:', error);
+            });
+        });
+
+        // Also update when storage changes
+        window.addEventListener('storage', function (event) {
+            if (event.key === 'animeContent') {
+                console.log('Storage updated, refreshing anime...');
+                loadAnimeShowcase().catch(console.error);
+            }
+        });
+
+        // Check if user is logged in
+        function checkAuthState() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const authButtons = document.getElementById('authButtons');
+            const userMenu = document.querySelector('.user-menu');
+            
+            if (isLoggedIn) {
+                authButtons.style.display = 'none';
+                userMenu.style.display = 'block';
+            } else {
+                authButtons.style.display = 'flex';
+                userMenu.style.display = 'none';
+            }
+        }
+        
+        // Toggle user dropdown menu
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const userAvatar = document.querySelector('.user-avatar');
+            
+            if (!event.target.closest('.user-menu') && !event.target.closest('.user-dropdown')) {
+                if (dropdown && dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            }
+            
+            if (!event.target.closest('.user-menu') && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+            }
+        });
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'index.html';
+        }
+        
+        // Admin login function
+        function adminLogin() {
+            const username = prompt('Admin foydalanuvchi nomini kiriting:');
+            if (username === null) return; // User cancelled
+            
+            const password = prompt('Parolni kiriting:');
+            if (password === null) return; // User cancelled
+            
+            // Simple hardcoded credentials for demo purposes
+            // In a real application, use proper authentication
+            if (username === 'admin' && password === 'admin123') {
+                window.open('admin/dashboard.html', '_blank');
+            } else {
+                alert('Noto\'g\'ri foydalanuvchi nomi yoki parol!');
+            }
+        }
+
+        // Initialize
+        // Initialize when DOM is fully loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+        
+        function initializeApp() {
+            checkAuthState();
+            loadAnimeShowcase();
+            
+            // Add event listeners for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+        });
+    </script>
+</body>
+</html>

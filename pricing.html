@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Plans - AniMedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .plan-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .plan-price {
+            font-size: 2.8rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-period {
+            color: #999;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .plan-description {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .plan-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .plan-btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .plan-btn-secondary:hover {
+            background: #f8f9ff;
+        }
+
+        .faq-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            margin-top: 4rem;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .faq-items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-question::before {
+            content: '►';
+            margin-right: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-answer {
+            color: #666;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .comparison-table {
+            background: white;
+            margin-top: 3rem;
+            padding: 2rem;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .comparison-table h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        td.feature-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        td.yes::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        td.no::before {
+            content: '✗';
+            color: #999;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .contact-banner h2 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .contact-info-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-method {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-method h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-method .value {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .contact-method a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact-method a:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AniMedia Narxlari</h1>
+        <p>Sizga mos rejani tanlang</p>
+    </header>
+
+    <div class="container">
+        <!-- Contact Banner -->
+        <div class="contact-banner">
+            <h2>📞 Rejalarni Olish Uchun Bizga Murojaat Qiling</h2>
+            <p>Barcha rejalar haqida batafsil ma'lumot va maslahat olish uchun quyidagi ma'lumotlar bo'yicha bog'lanish oling:</p>
+            <div class="contact-info-grid">
+                <div class="contact-method">
+                    <h3>📱 Telegram</h3>
+                    <div class="value"><a href="https://t.me/Shoxruxbek_IL" target="_blank">@Shoxruxbek_IL</a></div>
+                </div>
+                <div class="contact-method">
+                    <h3>☎️ Telefon</h3>
+                    <div class="value"><a href="tel:+998930065704">+998 93 006 57 04</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plans-grid">
+            <!-- Standard Plan -->
+            <div class="plan-card">
+                <h3 class="plan-name">📱 Standart</h3>
+                <div class="plan-price">$4.99</div>
+                <div class="plan-period">oyiga</div>
+                <p class="plan-description">Reklama qo'llab-quvvatlovchi streaming xohlaydigan oddi tomoshabinlar uchun ideal</p>
+                <ul class="features-list">
+                    <li>720p Sifat</li>
+                    <li>Bir Qurilma Streymi</li>
+                    <li>Reklama Qo'llab-Quvvatlangan</li>
+                    <li>Asosiy Anime Kutubxonasi</li>
+                    <li>Standart Qo'llab-Quvvatlash</li>
+                </ul>
+                <button class="plan-btn plan-btn-secondary" onclick="selectPlan('Standard')">Rejani Tanlang</button>
+            </div>
+
+            <!-- Ultra Plan (Featured) -->
+            <div class="plan-card featured">
+                <div class="badge">ENG MASHHUR</div>
+                <h3 class="plan-name">🎬 Ultra</h3>
+                <div class="plan-price">$9.99</div>
+                <div class="plan-period">oyiga</div>
+                <p class="plan-description">Anime sevuvchilar uchun eng yaxshi qiymat - reklamasiz 4K sifat bilan</p>
+                <ul class="features-list">
+                    <li>4K Ultra HD Sifat</li>
+                    <li>4 Bir Vaqtda Streym</li>
+                    <li>Reklamasiz Tajriba</li>
+                    <li>To'liq Anime Kutubxonasi</li>
+                    <li>Ustuvor Qo'llab-Quvvatlash</li>
+                    <li>Erta Epizod Kirishi</li>
+                </ul>
+                <button class="plan-btn plan-btn-primary" onclick="selectPlan('Ultra')">Rejani Tanlang</button>
+            </div>
+
+            <!-- Lifetime Plan -->
+            <div class="plan-card">
+                <h3 class="plan-name">👑 Umrga Bo'lgan</h3>
+                <div class="plan-price">$99.99</div>
+                <div class="plan-period">bir marta</div>
+                <p class="plan-description">Eng yuqori plan - AniMedia taklif qilgan hamma narsaga umrboq kirish</p>
+                <ul class="features-list">
+                    <li>4K Ultra HD Sifat</li>
+                    <li>Cheksiz Bir Vaqtda Streymlar</li>
+                    <li>Abadiy Reklamasiz</li>
+                    <li>To'liq Anime Kutubxonasi</li>
+                    <li>Premium Qo'llab-Quvvatlash 24/7</li>
+                    <li>Eksklyuziv Kontent va Tadbirlar</li>
+                    <li>Oila Baham Ko'rish (5 akkaunt)</li>
+                </ul>
+                <button class="plan-btn plan-btn-primary" onclick="selectPlan('Lifetime')">Rejani Tanlang</button>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-table">
+            <h3>Rejalari Solishtirish</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Xususiyat</th>
+                        <th>Standart</th>
+                        <th>Ultra</th>
+                        <th>Umrga Bo'lgan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-name">Video Sifati</td>
+                        <td>720p</td>
+                        <td>4K</td>
+                        <td>4K</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Bir Vaqtda Streymlar</td>
+                        <td class="yes"></td>
+                        <td class="yes"></td>
+                        <td class="yes"></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Reklamasiz Ko'rish</td>
+                        <td class="no"></td>
+                        <td class="yes"></td>
+                        <td class="yes"></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Erta Epizod Kirishi</td>
+                        <td class="no"></td>
+                        <td class="yes"></td>
+                        <td class="yes"></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Ustuvor Qo'llab-Quvvatlash</td>
+                        <td class="no"></td>
+                        <td class="yes"></td>
+                        <td class="yes"></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Oflayn Yuklamalar</td>
+                        <td class="no"></td>
+                        <td class="yes"></td>
+                        <td class="yes"></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Oila Baham Ko'rish</td>
+                        <td class="no"></td>
+                        <td class="no"></td>
+                        <td class="yes"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Tez-tez Beriladigan Savollar</h2>
+            <div class="faq-items">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Har doim rejani o'zgartirishim mumkinmi?</div>
+                    <div class="faq-answer">Ha, siz istalgan vaqtda rejani yangilashingiz yoki past qilishingiz mumkin. O'zgarishlar tasdiqlashdan so'ng darhol qo'llaniladi.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Bepul sinov davri bormi?</div>
+                    <div class="faq-answer">Ha! Biz yangi foydalanuvchilar uchun 7 kunlik bepul sinov davri taklif qilamiz. Siz istalgan rejaning barcha xususiyatlarini sinab ko'rishingiz mumkin.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Qanday to'lov usullarini qabul qilasiz?</div>
+                    <div class="faq-answer">Biz kredit kartalar (Visa, MasterCard), PayPal, kriptovalyuta va Payme, Click kabi mahalliy to'lov usullarini qabul qilamiz.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Akkauntimni oila bilan baham ko'rishim mumkinmi?</div>
+                    <div class="faq-answer">Faqat Umrga Bo'lgan reja oila baham ko'rishni o'z ichiga oladi. Standart va Ultra rejalar shaxsiy foydalanish uchun, ammo siz bir nechta qurilmalarda ketma-ket stream qilishingiz mumkin.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Mening billing ma'lumotlarim xavfsizmi?</div>
+                    <div class="faq-answer">Albatta! Biz barcha to'lov ma'lumotlaringizni himoya qilish uchun sanoat standartida shifrlash va PCI-DSS muvofiqligidan foydalanamiz.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">← Bosh Sahifaga Orqaga</a>
+        </div>
+    </div>
+
+    <script>
+        function selectPlan(planName) {
+            alert(`📞 Iltimos, reja haqida batafsil ma'lumot olish uchun quyidagi ma'lumotlar bo'yicha bog'lanish oling:\n\n📱 Telegram: @Shoxruxbek_IL\n☎️ Telefon: +998 93 006 57 04`);
+        }
+
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+            element.nextElementSibling.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

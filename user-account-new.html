@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eng Yangi Animelar - AniMedia</title>
+    <link rel="stylesheet" href="anime-player.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 2rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .user-nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Search Styles */
+        .search-container {
+            position: relative;
+            margin: 0 1rem;
+        }
+
+        .search-input {
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            background-clip: padding-box;
+            -webkit-background-clip: padding-box;
+            color: white;
+            width: 250px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.2);
+            width: 300px;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            pointer-events: none;
+        }
+
+        /* No Results Message */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        .no-results h3 {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #2d3748;
+        }
+
+        .page-title h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .page-title p {
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        /* Anime Grid */
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        /* Simple Anime Card */
+        .anime-card-simple {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .anime-card-simple:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .anime-logo-simple {
+            position: relative;
+            width: 100%;
+            padding-top: 150%; /* 3:2 aspect ratio */
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .anime-logo-simple img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .anime-logo-simple:hover img {
+            transform: scale(1.05);
+        }
+
+        .anime-info-simple {
+            padding: 1.2rem;
+        }
+
+        .anime-info-simple h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .anime-description {
+            margin: 0;
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .anime-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .anime-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background: #f5f5f5;
+            overflow: hidden;
+            border-radius: 8px 8px 0 0;
+            transition: transform 0.2s ease;
+        }
+
+        .anime-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .anime-card:hover .anime-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .anime-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            opacity: 0.8;
+            transition: all 0.2s ease;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .anime-card:hover .anime-play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(255, 0, 0, 0.7);
+        }
+
+        .anime-card:hover .anime-play-icon {
+            opacity: 1;
+        }
+
+        .anime-info {
+            display: none; /* Hide all anime info, only show thumbnail */
+        }
+
+        .anime-title-container {
+            padding: 0.75rem 1rem;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        .anime-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+        }
+
+        .anime-description {
+            color: #4a5568;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            display: -ms-flexbox;
+            -ms-line-clamp: 3;
+            -ms-box-orient: vertical;
+            display: -moz-box;
+            -moz-line-clamp: 3;
+            -moz-box-orient: vertical;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .anime-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Video Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 0;
+            margin: 0;
+            border: none;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            border: none;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 0, 0, 0.8);
+            transform: rotate(90deg);
+        }
+
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .anime-grid {
+                width: 100%;
+                max-width: 400px;
+                padding: 0.5rem;
+            }
+
+            .page-title h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .user-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+
+            .page-title h1 {
+                font-size: 1.6rem;
+            }
+
+            .page-title p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span>AniMedia</span>
+                </div>
+                <nav class="user-nav">
+                    <a href="index.html">Bosh sahifa</a>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Anime qidirish..." class="search-input">
+                        <span class="search-icon">&#x1F50D;</span>
+                    </div>
+                    <a href="#" id="logoutBtn">Chiqish</a>
+                </nav>
+            </div>
+        </div>
+        <!-- Anime List Section -->
+        <section class="anime-list">
+            <div class="container">
+                <div class="page-title">
+                    <h1>Eng Yangi Animelar</h1>
+                </div>
+                <div id="animeGrid" class="anime-grid">
+                    <div class="loading">Yuklanmoqda...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Modal (will be added by anime-player.js) -->
+    </header>
+
+
+    <!-- Video Modal (Tuzatildi: HTML kod qo'shildi) -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+            <div class="video-container">
+                <!-- Video yoki Iframe shu yerga tushadi -->
+            </div>
+        </div>
+    </div>
+
+    <script src="anime-player.js"></script>
+    <script>
+        // Initialize the anime player when the page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                if (typeof AnimePlayer !== 'undefined') {
+                    AnimePlayer.init();
+                } else {
+                    console.error('AnimePlayer is not loaded');
+                }
+                
+                // Show empty state
+                const animeContainer = document.getElementById('animeContainer');
+                if (animeContainer) {
+                    animeContainer.innerHTML = `
+                        <div style="text-align: center; padding: 3rem; background: white; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🎬</div>
+                            <h3 style="margin: 0 0 1rem 0; color: #333;">Hali anime qo'shilmagan</h3>
+                            <p style="color: #666; margin: 0;">Admin orqali yangi anime qo'shishingiz mumkin</p>
+                        </div>`;
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        });
+
+        // IndexedDB dan o'qish funksiyasi
+        function getAnimesFromDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('AnimeDB', 1);
+                
+                request.onerror = (event) => {
+                    console.error("Database error: " + event.target.errorCode);
+                    resolve([]); // Xato bo'lsa bo'sh massiv qaytaradi
+                };
+
+                request.onsuccess = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains('animes')) {
+                        resolve([]);
+                        return;
+                    }
+                    const transaction = db.transaction(['animes'], 'readonly');
+                    const objectStore = transaction.objectStore('animes');
+                    const getAllRequest = objectStore.getAll();
+
+                    getAllRequest.onsuccess = () => {
+                        resolve(getAllRequest.result || []);
+                    };
+                };
+
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains('animes')) {
+                        db.createObjectStore('animes', { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+
+        // Fetch anime data from localStorage
+        async function fetchAnimeData() {
+            console.log('Fetching anime data...');
+            
+            try {
+                // 1. Avval IndexedDB dan o'qishga harakat qilamiz (Asosiy baza)
+                let dbAnimes = await getAnimesFromDB();
+                console.log('Anime data from IndexedDB:', dbAnimes);
+                
+                // 2. Keyin LocalStorage dan o'qish (Zaxira)
+                let animeData = JSON.parse(localStorage.getItem('anime-data') || '[]');
+                console.log('Anime data from localStorage:', animeData);
+                
+                // Ikkala bazani birlashtiramiz (takrorlanishni oldini olish kerak bo'lsa id bo'yicha tekshirish mumkin)
+                // Hozircha IndexedDB ustunlik qiladi, agar u bo'sh bo'lsa LocalStorage ishlatiladi
+                let allAnimes = dbAnimes.length > 0 ? dbAnimes : animeData;
+
+                // Make sure we don't load any sample data
+                if (allAnimes && allAnimes.length > 0) {
+                    // Filter out any sample data that might still exist
+                    allAnimes = allAnimes.filter(anime => {
+                        // Keep only anime that have all required fields and don't look like samples
+                        const name = (anime.name || anime.title || '').toLowerCase();
+                        const title = (anime.title || anime.name || '').toLowerCase();
+                        
+                        // Admin panel 'title' va 'imageBlob' ishlatadi, shuning uchun tekshiruvni to'g'irlaymiz
+                        return anime.id && 
+                               (anime.name || anime.title) && 
+                               (anime.logo || anime.imageBlob || anime.imageUrl) && 
+                               !name.includes('namuna') &&
+                               !name.includes('sample') &&
+                               !title.includes('namuna') &&
+                               !title.includes('sample');
+                    });
+                }
+
+                // Make sure the data is an array
+                const animes = Array.isArray(allAnimes) ? allAnimes : [];
+                
+                // If still no data, show a message
+                if (animes.length === 0) {
+                    console.log('No anime data found in any storage');
+                    return [];
+                }
+
+                // Sort by date (newest first)
+                const sortedAnimes = animes.sort((a, b) => 
+                    new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+                );
+
+                // Transform to match expected format
+                const formattedAnimes = sortedAnimes.map(anime => {
+                    // Rasmni Blob dan URL ga o'tkazish
+                    let finalImageUrl = anime.imageUrl || anime.logo || 'https://via.placeholder.com/300x400?text=Anime+Rasmi';
+                    if (anime.imageBlob) {
+                        finalImageUrl = URL.createObjectURL(anime.imageBlob);
+                    }
+
+                    // Videoni Blob dan URL ga o'tkazish
+                    let finalVideoUrl = anime.videoUrl || '#';
+                    if (anime.videoBlob) {
+                        finalVideoUrl = URL.createObjectURL(anime.videoBlob);
+                    }
+
+                    return {
+                        id: anime.id || Date.now() + Math.random().toString(36).substr(2, 9),
+                        title: anime.name || anime.title || 'Nomsiz Anime',
+                        description: anime.description || 'Tavsif mavjud emas',
+                        imageUrl: finalImageUrl,
+                        videoUrl: finalVideoUrl,
+                        episodes: anime.episodes || 1,
+                        language: anime.language || "O'zbek",
+                        status: anime.status || 'Faol',
+                        createdAt: anime.createdAt || new Date().toISOString()
+                    };
+                });
+
+                console.log(`Formatted ${formattedAnimes.length} anime`);
+                return formattedAnimes;
+
+            } catch (error) {
+                console.error('Error fetching anime data:', error);
+                return [];
+            }
+        }
+
+        // Format duration from seconds to hours and minutes
+        function formatDuration(seconds) {
+            if (!seconds) return 'Noma\'lum';
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            
+            if (hours > 0) {
+                return `${hours} soat ${minutes} daqiqa`;
+            } else {
+                return `${minutes} daqiqa`;
+            }
+        }
+
+        // Format date to relative time (e.g., "2 kun oldin")
+        function formatRelativeTime(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - date) / 1000);
+            
+            const minute = 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+            const month = day * 30;
+            const year = day * 365;
+            
+            if (diffInSeconds < minute) {
+                return 'hozirgina';
+            } else if (diffInSeconds < hour) {
+                const minutes = Math.floor(diffInSeconds / minute);
+                return `${minutes} daqiqa oldin`;
+            } else if (diffInSeconds < day) {
+                const hours = Math.floor(diffInSeconds / hour);
+                return `${hours} soat oldin`;
+            } else if (diffInSeconds < month) {
+                const days = Math.floor(diffInSeconds / day);
+                return `${days} kun oldin`;
+            } else if (diffInSeconds < year) {
+                const months = Math.floor(diffInSeconds / month);
+                return `${months} oy oldin`;
+            } else {
+                const years = Math.floor(diffInSeconds / year);
+                return `${years} yil oldin`;
+            }
+        }
+
+        // Search anime function
+        function searchAnime(query, animes) {
+            if (!query.trim()) {
+                return animes; // Return all animes if search is empty
+            }
+            
+            const searchTerm = query.toLowerCase().trim();
+            return animes.filter(anime => 
+                (anime.title || '').toLowerCase().includes(searchTerm) ||
+                (anime.description || '').toLowerCase().includes(searchTerm)
+            );
+        }
+
+        // Render anime list - Simplified to show only logo, title and description
+        async function renderAnimeList(animes, searchQuery = '') {
+            console.log('Rendering anime list...');
+            const animeGrid = document.getElementById('animeGrid');
+            const loadingElement = document.querySelector('.loading-animation');
+            
+            if (!animeGrid) {
+                console.error('Anime grid element not found');
+                return;
+            }
+
+            // Hide loading animation if it exists
+            if (loadingElement) {
+                loadingElement.style.display = 'none';
+            }
+
+            // Clear the grid
+            animeGrid.innerHTML = '';
+
+            // Filter out "Namuna Anime" and then apply search filter if any
+            const filteredAnimes = animes.filter(anime => {
+                const title = (anime.title || '').toLowerCase();
+                return !title.includes('namuna');
+            });
+            
+            // Apply search filter if search query is provided
+            const searchedAnimes = searchQuery 
+                ? searchAnime(searchQuery, filteredAnimes)
+                : filteredAnimes;
+
+            if (searchedAnimes.length === 0) {
+                animeGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-tv"></i>
+                        <h3>Hech qanday anime topilmadi</h3>
+                        <p>${searchQuery ? 'Qidiruv bo\'yicha natija topilmadi.' : 'Hozircha animelar mavjud emas.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Create anime cards
+            searchedAnimes.forEach(anime => {
+                const animeCard = document.createElement('div');
+                animeCard.className = 'anime-card-simple';
+                animeCard.innerHTML = `
+                    <div class="anime-logo-simple" onclick="openVideoModal('${anime.videoUrl}')">
+                        <img src="${anime.imageUrl}" alt="${anime.title}">
+                    </div>
+                    <div class="anime-info-simple">
+                        <h3>${anime.title}</h3>
+                        <p class="anime-description">${anime.description}</p>
+                    </div>
+                `;
+                animeGrid.appendChild(animeCard);
+            });
+        }
+
+        // Video modal functions with fullscreen support
+        function openVideoModal(videoUrl) {
+            const modal = document.getElementById('videoModal');
+            const videoContainer = document.querySelector('.video-container');
+            
+            if (!modal || !videoContainer) {
+                console.error('Modal elementlari topilmadi');
+                return;
+            }
+            
+            try {
+                // Video turini aniqlash (Blob/Fayl yoki YouTube link)
+                const isBlobOrFile = videoUrl.startsWith('blob:') || videoUrl.endsWith('.mp4');
+
+                if (isBlobOrFile) {
+                    // Admin yuklagan video fayl uchun <video> tegi ishlatamiz
+                    videoContainer.innerHTML = `
+                        <video id="nativeVideoPlayer" controls autoplay style="width: 100%; height: 100%; outline: none;">
+                            <source src="${videoUrl}" type="video/mp4">
+                            Sizning brauzeringiz video formatini qo'llab-quvvatlamaydi.
+                        </video>
+                    `;
+                } else {
+                    // YouTube yoki boshqa linklar uchun <iframe> ishlatamiz
+                    let embedUrl = videoUrl;
+                    
+                    if (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be')) {
+                        let videoId = '';
+                        if (videoUrl.includes('v=')) videoId = videoUrl.split('v=')[1].split('&')[0];
+                        else if (videoUrl.includes('youtu.be/')) videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                        else if (videoUrl.includes('embed/')) videoId = videoUrl.split('embed/')[1].split('?')[0];
+                        
+                        if (videoId) {
+                            embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&rel=0&enablejsapi=1&origin=${window.location.origin}`;
+                        }
+                    }
+                    
+                    videoContainer.innerHTML = `
+                        <iframe id="animeVideo" src="${embedUrl}" allow="autoplay; fullscreen" style="width: 100%; height: 100%; border: none;"></iframe>
+                    `;
+                }
+                
+                // Modalni ko'rsatish
+                setTimeout(() => {
+                    modal.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }, 100);
+                
+                modal.onclick = function(event) {
+                    if (event.target === modal) closeVideoModal();
+                };
+                
+                document.addEventListener('keydown', handleEscapeKey);
+                
+            } catch (error) {
+                console.error('Error opening video:', error);
+                alert('Videoni ochishda xatolik yuz berdi.');
+            }
+        }
+        
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const videoContainer = document.querySelector('.video-container');
+            
+            // Exit fullscreen if active
+            if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) { /* IE11 */
+                    document.msExitFullscreen();
+                }
+            }
+            
+            if (videoContainer) {
+                // Videoni to'xtatish uchun ichini tozalaymiz
+                videoContainer.innerHTML = '';
+            }
+            
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+                document.documentElement.style.overflow = 'auto';
+            }
+            
+            // Remove keyboard event listener
+            document.removeEventListener('keydown', handleEscapeKey);
+        }
+        
+        function handleEscapeKey(event) {
+            if (event.key === 'Escape') {
+                closeVideoModal();
+            }
+        }
+        
+        // Function to clear all anime data (for admin use)
+        async function clearAllAnimeData() {
+            if (!confirm('Barcha anime ma\'lumotlarini o\'chirishni istaysizmi? Bu amalni qaytarib bo\'lmaydi!')) {
+                return;
+            }
+            
+            try {
+                // Clear from IndexedDB
+                const db = await openDatabase();
+                const transaction = db.transaction(['animes'], 'readwrite');
+                const store = transaction.objectStore('animes');
+                const clearRequest = store.clear();
+                
+                clearRequest.onsuccess = function() {
+                    console.log('All anime data cleared from IndexedDB');
+                    // Clear from UI
+                    const animeGrid = document.getElementById('animeGrid');
+                    if (animeGrid) {
+                        animeGrid.innerHTML = `
+                            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;
+                                color: #666; font-size: 0.9rem;">
+                                Barcha anime ma\'lumotlari tozalandi
+                            </div>`;
+                    }
+                    alert('Barcha anime ma\'lumotlari muvaffaqiyatli o\'chirildi!');
+                };
+                
+                clearRequest.onerror = function(event) {
+                    console.error('Error clearing anime data:', event.target.error);
+                    alert('Ma\'lumotlarni tozalashda xatolik yuz berdi. Iltimos, qaytadan urinib ko\'ring.');
+                };
+                
+            } catch (error) {
+                console.error('Error clearing anime data:', error);
+                alert('Xatolik yuz berdi: ' + error.message);
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('DOM fully loaded');
+            const animeGrid = document.getElementById('animeGrid');
+            
+            try {
+                // Show loading state
+                animeGrid.innerHTML = '<div class="loading">Yuklanmoqda...</div>';
+                
+                // Load anime data
+                console.log('Fetching anime data...');
+                let allAnimes = await fetchAnimeData();
+                console.log('Fetched anime data:', allAnimes);
+                
+                if (!allAnimes || allAnimes.length === 0) {
+                    console.log('No anime found in the database');
+                    animeGrid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                            <p>Hozircha hech qanday anime topilmadi. Iltimos, keyinroq qayta urinib ko'ring.</p>
+                            <p>Yoki admin orqali yangi anime qo'shing.</p>
+                        </div>`;
+                    return;
+                }
+                
+                // Initial render
+                renderAnimeList(allAnimes);
+                
+                // Search functionality
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    let searchTimeout;
+                    
+                    searchInput.addEventListener('input', (e) => {
+                        clearTimeout(searchTimeout);
+                        const query = e.target.value.trim();
+                        
+                        // Add slight delay to prevent excessive re-renders
+                        searchTimeout = setTimeout(() => {
+                            renderAnimeList(allAnimes, query);
+                        }, 300);
+                    });
+                    
+                    // Clear search on Escape key
+                    searchInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            e.target.value = '';
+                            renderAnimeList(allAnimes);
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Error initializing page:', error);
+                animeGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #d32f2f;">
+                        <h3>Xatolik yuz berdi</h3>
+                        <p>Ma'lumotlarni yuklashda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.</p>
+                        <p>${error.message || ''}</p>
+                    </div>`;
+            }
+            
+            // Close modal when clicking the close button
+            const closeBtn = document.querySelector('.close-btn');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeVideoModal);
+            }
+            
+            // Close modal when clicking outside the video
+            const videoModal = document.getElementById('videoModal');
+            if (videoModal) {
+                videoModal.addEventListener('click', (e) => {
+                    if (e.target === videoModal) {
+                        closeVideoModal();
+                    }
+                });
+            }
+            
+            // Logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Clear user session and redirect to login
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

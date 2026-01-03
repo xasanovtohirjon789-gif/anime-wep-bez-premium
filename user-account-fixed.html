@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Akkauntim - AniMedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .search-input {
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border: 2px solid transparent;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 250px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .search-input:focus {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+            width: 300px;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Main content */
+        main {
+            padding: 2rem 0;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .welcome-section p {
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Anime grid */
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .anime-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .anime-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .anime-info {
+            padding: 1.25rem;
+        }
+
+        .anime-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .anime-description {
+            color: #4a5568;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .anime-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #718096;
+            font-size: 0.85rem;
+        }
+
+        .anime-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .anime-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* Styles for anime cards based on match score */
+        .anime-card[data-match-score] {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .anime-card[data-match-score="100"] {
+            border-left: 4px solid #4CAF50;
+            background-color: rgba(76, 175, 80, 0.05);
+        }
+        
+        .anime-card[data-match-score^="8"], 
+        .anime-card[data-match-score^="9"] {
+            border-left: 4px solid #8BC34A;
+        }
+        
+        .anime-card[data-match-score^="6"],
+        .anime-card[data-match-score^="7"] {
+            border-left: 4px solid #FFC107;
+        }
+        
+        .anime-card[data-match-score^="4"],
+        .anime-card[data-match-score^="5"] {
+            border-left: 4px solid #FF9800;
+            opacity: 0.9;
+        }
+        
+        .anime-card[data-match-score^="1"],
+        .anime-card[data-match-score^="2"],
+        .anime-card[data-match-score^="3"] {
+            border-left: 4px solid #FF5722;
+            opacity: 0.8;
+        }
+
+        /* Table styles */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-danger {
+            background-color: #e53e3e;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c53030;
+        }
+
+        .btn-primary {
+            background-color: #4299e1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3182ce;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .search-input {
+                width: 200px;
+            }
+
+            .search-input:focus {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .user-nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .search-container {
+                margin: 0.5rem 0;
+                width: 100%;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .search-input:focus {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span>AniMedia</span>
+                </div>
+                <nav class="user-nav">
+                    <a href="index.html">Bosh sahifa</a>
+                    <a href="#">Sozlamalar</a>
+                    <div class="search-container">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Anime qidirish...">
+                    </div>
+                    <a href="#" id="logoutBtn">Chiqish</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome-section">
+            <h1>Xush kelibsiz!</h1>
+            <p>Bu yerda siz o'z akkauntingizni boshqarishingiz, sevimli animelaringizni ko'rib chiqishingiz va yangi animelarni topishingiz mumkin.</p>
+        </section>
+
+        <div class="anime-grid" id="animeGrid">
+            <!-- Anime cards will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <script>
+        // Helper functions
+        function escapeHTML(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatDurationLabel(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            return hours > 0 ? `${hours} soat ${minutes} daqiqa` : `${minutes} daqiqa`;
+        }
+
+        // Read anime data from IndexedDB
+        async function readAnimesFromDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('AnimeDB', 1);
+                
+                request.onsuccess = function(event) {
+                    const db = event.target.result;
+                    const transaction = db.transaction(['animes'], 'readonly');
+                    const objectStore = transaction.objectStore('animes');
+                    const getAllRequest = objectStore.getAll();
+                    
+                    getAllRequest.onsuccess = function() {
+                        resolve(getAllRequest.result || []);
+                    };
+                    
+                    getAllRequest.onerror = function() {
+                        console.error('Error reading from IndexedDB');
+                        resolve([]);
+                    };
+                };
+                
+                request.onerror = function() {
+                    console.error('Error opening IndexedDB');
+                    resolve([]);
+                };
+            });
+        }
+
+        // Read anime data from localStorage as fallback
+        function readAnimesFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem('animeContent');
+                const parsed = JSON.parse(raw || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (error) {
+                console.error('Error reading from localStorage:', error);
+                return [];
+            }
+        }
+
+        // Search function with similarity check
+        function searchAnime(query) {
+            const animeCards = document.querySelectorAll('.anime-card');
+            const normalizedQuery = query.toLowerCase().trim();
+            
+            if (!normalizedQuery) {
+                // If search is empty, show all cards
+                animeCards.forEach(card => {
+                    card.style.display = 'block';
+                    card.dataset.matchScore = '0';
+                });
+                return;
+            }
+            
+            // First, find exact matches and calculate similarity scores
+            animeCards.forEach(card => {
+                const title = card.querySelector('.anime-title').textContent.toLowerCase();
+                const description = card.querySelector('.anime-description').textContent.toLowerCase();
+                
+                // Calculate match score (simple implementation)
+                let score = 0;
+                
+                // Exact match in title
+                if (title === normalizedQuery) score = 100;
+                // Contains in title
+                else if (title.includes(normalizedQuery)) score = 80;
+                // Exact match in description
+                else if (description.includes(normalizedQuery)) score = 60;
+                // Similar words in title
+                else if (hasSimilarWords(title, normalizedQuery)) score = 40;
+                // Similar words in description
+                else if (hasSimilarWords(description, normalizedQuery)) score = 20;
+                
+                card.dataset.matchScore = score.toString();
+                card.style.display = score > 0 ? 'block' : 'none';
+            });
+            
+            // Show similar animes if no exact matches found
+            const hasMatches = Array.from(animeCards).some(card => card.style.display === 'block');
+            if (!hasMatches && normalizedQuery.length > 2) {
+                showSimilarAnimes(normalizedQuery);
+            }
+        }
+        
+        // Check for similar words
+        function hasSimilarWords(text, query) {
+            const words = query.split(/\s+/);
+            return words.some(word => 
+                word.length > 3 && // Only check words longer than 3 characters
+                text.split(/\s+/).some(t => 
+                    t.length > 3 && // Only check words longer than 3 characters
+                    (t.startsWith(word) || word.startsWith(t) || 
+                     t.endsWith(word) || word.endsWith(t))
+                )
+            );
+        }
+        
+        // Show similar animes based on genre, tags, etc.
+        function showSimilarAnimes(query) {
+            const animeCards = document.querySelectorAll('.anime-card');
+            
+            animeCards.forEach(card => {
+                const title = card.querySelector('.anime-title').textContent.toLowerCase();
+                const description = card.querySelector('.anime-description').textContent.toLowerCase();
+                
+                // Simple similarity check - in a real app, you might want to use more advanced algorithms
+                const similarity = calculateSimilarity(query, title + ' ' + description);
+                
+                if (similarity > 0.3) { // Adjust threshold as needed
+                    card.style.display = 'block';
+                    card.dataset.matchScore = Math.floor(similarity * 100).toString();
+                }
+            });
+            
+            // Sort by match score
+            const container = document.querySelector('.anime-grid');
+            if (container) {
+                const cards = Array.from(container.children);
+                cards.sort((a, b) => {
+                    const scoreA = parseInt(a.dataset.matchScore || '0');
+                    const scoreB = parseInt(b.dataset.matchScore || '0');
+                    return scoreB - scoreA;
+                });
+                
+                // Reorder DOM elements
+                cards.forEach(card => container.appendChild(card));
+            }
+        }
+        
+        // Simple similarity calculation (Levenshtein distance based)
+        function calculateSimilarity(s1, s2) {
+            const longer = s1.length > s2.length ? s1 : s2;
+            const shorter = s1.length <= s2.length ? s1 : s2;
+            
+            if (longer.length === 0) return 1.0;
+            
+            // Calculate Levenshtein distance
+            const distance = levenshteinDistance(longer, shorter);
+            return (longer.length - distance) / parseFloat(longer.length);
+        }
+        
+        // Levenshtein distance algorithm
+        function levenshteinDistance(s1, s2) {
+            const costs = [];
+            for (let i = 0; i <= s1.length; i++) {
+                let lastValue = i;
+                for (let j = 0; j <= s2.length; j++) {
+                    if (i === 0) {
+                        costs[j] = j;
+                    } else {
+                        if (j > 0) {
+                            let newValue = costs[j - 1];
+                            if (s1.charAt(i - 1) !== s2.charAt(j - 1)) {
+                                newValue = Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
+                            }
+                            costs[j - 1] = lastValue;
+                            lastValue = newValue;
+                        }
+                    }
+                }
+                if (i > 0) costs[s2.length] = lastValue;
+            }
+            return costs[s2.length];
+        }
+
+        // Handle logout
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Load data when the page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Add event listeners
+            const searchInput = document.getElementById('searchInput');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (searchInput) {
+                // Search on input change
+                searchInput.addEventListener('input', (e) => {
+                    searchAnime(e.target.value);
+                });
+                
+                // Search on Enter key
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        searchAnime(e.target.value);
+                    }
+                });
+                
+                // Search on blur (when input loses focus)
+                searchInput.addEventListener('blur', (e) => {
+                    searchAnime(e.target.value);
+                });
+                
+                // Clear search on Escape key
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        e.target.value = '';
+                        searchAnime('');
+                    }
+                });
+            }
+            
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    handleLogout();
+                });
+            }
+            
+            // Load and display anime
+            let animes = await readAnimesFromDB();
+            
+            // Fallback to localStorage if IndexedDB is empty
+            if (!animes || animes.length === 0) {
+                animes = readAnimesFromLocalStorage();
+            }
+            
+            const animeGrid = document.getElementById('animeGrid');
+            
+            if (animeGrid && animes && animes.length > 0) {
+                animeGrid.innerHTML = animes.map(anime => `
+                    <div class="anime-card" data-match-score="0">
+                        <img src="${escapeHTML(anime.imageUrl || '')}" alt="${escapeHTML(anime.title || '')}" class="anime-image">
+                        <div class="anime-info">
+                            <h3 class="anime-title">${escapeHTML(anime.title || 'Nomsiz')}</h3>
+                            <p class="anime-description">${escapeHTML(anime.description || 'Tavsif mavjud emas')}</p>
+                            <div class="anime-meta">
+                                <span class="anime-rating">★ ${anime.rating || '0'}/10</span>
+                                <span>${anime.episodes || '0'} qism</span>
+                            </div>
+                        </div>
+                        <span class="anime-duration">${formatDurationLabel(anime.duration || 0)}</span>
+                    </div>
+                `).join('');
+            } else {
+                animeGrid.innerHTML = '<p>Hech qanday anime topilmadi.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

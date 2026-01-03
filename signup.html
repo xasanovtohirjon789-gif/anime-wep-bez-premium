@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan O'tish - AniMedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .signup-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .terms input {
+            margin-right: 0.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .terms label {
+            margin: 0;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .terms a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: #ccc;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #ccc;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            color: #999;
+        }
+
+        .social-signup {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .social-btn span {
+            font-size: 1.3rem;
+        }
+
+        .social-btn.google:hover {
+            border-color: #4285F4;
+            background: #f0f4ff;
+            color: #4285F4;
+        }
+
+        .social-btn.github:hover {
+            border-color: #333;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .social-btn.telegram:hover {
+            border-color: #0088cc;
+            background: #f0f8ff;
+            color: #0088cc;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="logo">🎬</div>
+        <h1>AniMedia'ga Qo'shiling</h1>
+        <p class="subtitle">Bepul akkaunt yarating va tomashalarni boshlang</p>
+
+        <form onsubmit="handleSignup(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstname">Ismi</label>
+                    <input type="text" id="firstname" required placeholder="Ali">
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Familiyasi</label>
+                    <input type="text" id="lastname" required placeholder="Qodir">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Manzili</label>
+                <input type="email" id="email" required placeholder="siz@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="username">Foydalanuvchi Nomi</label>
+                <input type="text" id="username" required placeholder="O'zingizning foydalanuvchi nomini tanlang">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Parol</label>
+                <input type="password" id="password" required placeholder="Kamida 8 ta belgi">
+            </div>
+
+            <div class="form-group">
+                <label for="confirm">Parolni Tasdiqlang</label>
+                <input type="password" id="confirm" required placeholder="Parolingizni tasdiqlang">
+            </div>
+
+            <div class="form-group">
+                <label for="country">Davlat</label>
+                <select id="country" required>
+                    <option value="">Davlatni tanlang</option>
+                    <option value="uz">O'zbekiston</option>
+                    <option value="kz">Qozog'iston</option>
+                    <option value="kg">Qirg'iziston</option>
+                    <option value="tj">Tojikiston</option>
+                    <option value="us">Amerika Qo'shma Shtatlari</option>
+                    <option value="uk">Birlashgan Qirollik</option>
+                    <option value="jp">Yaponiya</option>
+                </select>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms"><a href="javascript:alert('Xizmat Shartlari')">Xizmat Shartlari</a> va <a href="javascript:alert('Maxfiylik Siyosati')">Maxfiylik Siyosati</a>ga roziman</label>
+            </div>
+
+            <button type="submit" class="btn-signup">Akkaunt Yaratish</button>
+        </form>
+
+        <div class="login-link">
+            Allaqachon akkauntingiz bor? <a href="login.html" target="_blank">Kirish</a>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">← Bosh sahifaga qaytish</a>
+        </div>
+    </div>
+
+    <script>
+        function generateVerificationCode() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const firstname = document.getElementById('firstname').value;
+            const lastname = document.getElementById('lastname').value;
+            const email = document.getElementById('email').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            
+            if (registeredUsers.some(user => user.email === email)) {
+                alert('❌ Bu email bilan akkaunt allaqachon ro\'yxatdan o\'tgan!');
+                return;
+            }
+            
+            const verificationCode = generateVerificationCode();
+            
+            alert(`✅ Akkaunt muvaffaqiyatli yaratildi!\n\nXush kelibsiz ${firstname}!\n\n${email} manziliga tasdiqlash kodi yuborildi.\n\nTasdiqalsh kodi: ${verificationCode}`);
+            
+            localStorage.setItem('pendingUser', JSON.stringify({
+                firstname: firstname,
+                lastname: lastname,
+                email: email,
+                username: username,
+                password: password
+            }));
+            
+            localStorage.setItem('verificationCode', verificationCode);
+            
+            setTimeout(() => {
+                window.location.href = 'verify.html';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

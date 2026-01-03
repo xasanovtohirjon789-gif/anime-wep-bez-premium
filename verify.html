@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasdiqlash - AniMedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .verify-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .email-display {
+            background: #f0f4ff;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .code-input-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .code-input {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+            transition: border-color 0.3s;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .manual-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .manual-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-toggle {
+            text-align: center;
+            margin: 1rem 0;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .input-toggle:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #dc3545;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .success-message {
+            color: #28a745;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .btn-verify {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-verify:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .resend-code {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .resend-btn {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .resend-btn:hover {
+            text-decoration: underline;
+        }
+
+        .resend-btn:disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .timer {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="verify-container">
+        <div class="logo">🎬</div>
+        <h1>Emailni Tasdiqlang</h1>
+        <p class="subtitle">Sizning emailingizga yuborilgan 6 raqamli kodni kiriting</p>
+
+        <div class="email-display" id="emailDisplay"></div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form onsubmit="handleVerification(event)">
+            <div class="form-group">
+                <label for="verificationCode">Tasdiqlash Kodi</label>
+                <input type="text" id="verificationCode" maxlength="6" class="manual-input" placeholder="000000" required>
+            </div>
+
+            <button type="submit" class="btn-verify">Tasdiqlang</button>
+        </form>
+
+        <div class="resend-code">
+            Kodni olmadingizmi? 
+            <button class="resend-btn" id="resendBtn" onclick="resendCode()">Qayta yuborish</button>
+            <span class="timer" id="timer"></span>
+        </div>
+
+        <div class="back-link">
+            <a href="signup.html">← Orqaga qaytish</a>
+        </div>
+    </div>
+
+    <script>
+        let resendTimeout = 0;
+
+        function checkVerificationAccess() {
+            const pendingUser = JSON.parse(localStorage.getItem('pendingUser'));
+            if (!pendingUser) {
+                window.location.replace('signup.html');
+                return false;
+            }
+            return true;
+        }
+
+        if (!checkVerificationAccess()) {
+            document.body.innerHTML = '';
+        }
+
+        function initPage() {
+            const pendingUser = JSON.parse(localStorage.getItem('pendingUser'));
+            if (!pendingUser) {
+                window.location.replace('signup.html');
+                return;
+            }
+            document.getElementById('emailDisplay').textContent = `Kodi ${pendingUser.email} manziliga yuborildi`;
+        }
+
+        function handleVerification(e) {
+            e.preventDefault();
+            const enteredCode = document.getElementById('verificationCode').value;
+            const storedCode = localStorage.getItem('verificationCode');
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+
+            if (enteredCode === storedCode) {
+                const pendingUser = JSON.parse(localStorage.getItem('pendingUser'));
+                
+                successMsg.textContent = '✅ Email tasdiqlandi! Dashboard ochilyapti...';
+                successMsg.style.display = 'block';
+
+                const userData = {
+                    firstname: pendingUser.firstname,
+                    lastname: pendingUser.lastname || '',
+                    email: pendingUser.email,
+                    username: pendingUser.username
+                };
+
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+
+                if (!pendingUser.isLogin) {
+                    const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                    registeredUsers.push({
+                        firstname: pendingUser.firstname,
+                        lastname: pendingUser.lastname || '',
+                        email: pendingUser.email,
+                        username: pendingUser.username,
+                        password: pendingUser.password,
+                        registeredAt: new Date().toISOString()
+                    });
+                    localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+                }
+
+                localStorage.removeItem('pendingUser');
+                localStorage.removeItem('verificationCode');
+
+                setTimeout(() => {
+                    // Clear any existing redirections and force a full page load
+                    window.location.replace('user-account-new.html');
+                }, 1500);
+            } else {
+                errorMsg.textContent = '❌ Tasdiqlash kodi noto\'g\'ri. Iltimos, qayta urinib ko\'ring.';
+                errorMsg.style.display = 'block';
+                document.getElementById('verificationCode').value = '';
+                document.getElementById('verificationCode').focus();
+            }
+        }
+
+        function resendCode() {
+            if (resendTimeout > 0) return;
+
+            const storedCode = localStorage.getItem('verificationCode');
+            const pendingUser = JSON.parse(localStorage.getItem('pendingUser'));
+
+            alert(`📧 Yangi tasdiqlash kodi ${pendingUser.email} manziliga yuborildi.\n\nKodi: ${storedCode}`);
+
+            resendTimeout = 30;
+            updateResendButton();
+        }
+
+        function updateResendButton() {
+            const resendBtn = document.getElementById('resendBtn');
+            const timer = document.getElementById('timer');
+
+            if (resendTimeout > 0) {
+                resendBtn.disabled = true;
+                timer.textContent = `(${resendTimeout}s)`;
+                resendTimeout--;
+                setTimeout(updateResendButton, 1000);
+            } else {
+                resendBtn.disabled = false;
+                timer.textContent = '';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

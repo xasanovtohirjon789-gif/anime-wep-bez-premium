@@ -1,0 +1,189 @@
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Total Anime</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="total-anime">0</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-collection-play fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Ongoing</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="ongoing-anime">0</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-arrow-repeat fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Completed</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="completed-anime">0</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-check-circle fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Upcoming</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="upcoming-anime">0</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-arrow-up-circle fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Recently Added Anime</h6>
+        <a href="#" class="btn btn-sm btn-primary" data-section="anime-list">View All</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="recent-anime-table" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Episodes</th>
+                        <th>Added On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filled by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div><div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">All Anime</h6>
+        <button class="btn btn-sm btn-primary" data-section="add-anime">
+            <i class="bi bi-plus-circle me-1"></i> Add New
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="anime-table" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Episodes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filled by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div><div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary" id="form-title">Add New Anime</h6>
+    </div>
+    <div class="card-body">
+        <form id="anime-form">
+            <input type="hidden" id="anime-id">
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="title" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                    <select class="form-select" id="category" required>
+                        <option value="">Select Category</option>
+                        <!-- Filled by JavaScript -->
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                    <select class="form-select" id="status" required>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                        <option value="upcoming">Upcoming</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="episodes" class="form-label">Episodes</label>
+                    <input type="number" class="form-control" id="episodes" min="1" value="1">
+                </div>
+                <div class="col-md-4">
+                    <label for="slug" class="form-label">Slug</label>
+                    <input type="text" class="form-control" id="slug" readonly>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" rows="4"></textarea>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="image" class="form-label">Cover Image <span class="text-danger">*</span></label>
+                    <input class="form-control" type="file" id="image" accept="image/*" required>
+                    <div class="form-text">Recommended size: 300x450px</div>
+                    <div id="image-preview" class="mt-2"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="video" class="form-label">Video File</label>
+                    <input class="form-control" type="file" id="video" accept="video/*">
+                    <div class="form-text">MP4, WebM, or OGG format</div>
+                    <div id="video-info" class="mt-2"></div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-end">
+                <button type="button" class="btn btn-secondary me-2" id="cancel-edit" style="display: none;">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <span class="spinner-border spinner-border-sm d-none" id="submit-spinner" role="status" aria-hidden="true"></span>
+                    <span id="submit-text">Add Anime</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
